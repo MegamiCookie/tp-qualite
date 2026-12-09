@@ -5,13 +5,18 @@
 
 def calcul_facture(l, t, c=None):
     s = 0
+    if not l :
+        raise ValueError("La liste est vide")
+    #pour chaque item la somme s = prix de x * quantité de x
     for x in l:
         s = s + x[1] * x[2]
-    if s > 100:
+    #réduction pour les commandes de plus de 100€
+    if s >= 100:
         if s > 500:
             s = s * 0.90
         else:
             s = s * 0.95
+    #réductions liées au statut
     if t == "pro":
         s = s * 0.92
     elif t == "fidele":
@@ -20,12 +25,15 @@ def calcul_facture(l, t, c=None):
         s = s
     else:
         raise ValueError("type client inconnu")
+    #codes promo
     if c == "SOLDES":
         s = s * 0.85
     elif c is not None and c != "BIENVENUE":
         raise ValueError("code promo inconnu")
+    #frais de livraison
     if s < 50:
         s = s + 5.9
+    #tva
     s = s * 1.2
     if c == "BIENVENUE":
         s = s - 10
